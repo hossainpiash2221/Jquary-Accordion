@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jquary Tutorial</title>
+
+</head>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f4f4f4;
+    }
+
+    .btn {
+        background-color: #007bff;
+        color: white;
+        padding: 15px;
+        margin: 0;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        text-align: left;
+        font-size: 18px;
+        transition: background-color 0.3s;
+        border-bottom: 1px solid #0056b3;
+    }
+
+    .btn:hover {
+        background-color: #0056b3;
+    }
+
+    .btn.active {
+        background-color: #0056b3;
+    }
+
+    .content {
+        display: none;
+        padding: 15px;
+        background-color: white;
+        border: 1px solid #ddd;
+        border-top: none;
+        margin-bottom: 10px;
+    }
+
+    div {
+        margin-bottom: 5px;
+        width: 500px ;
+        margin: 0 auto;
+    }
+</style>
+
+<body>
+    <div>
+        <h2 class="btn" name="java">java</h2>
+        <p class="content" content="java">Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto, sint laborum
+            perspiciatis aspernatur temporibus similique possimus voluptas, accusamus et ipsa, unde dolorem quas
+            eligendi quia ex veritatis dolor facilis voluptatem.</p>
+    </div>
+    <div>
+        <h2 class="btn" name="C++">C++</h2>
+        <p class="content" content="C++">Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto, sint laborum
+            perspiciatis aspernatur temporibus similique possimus voluptas, accusamus et ipsa, unde dolorem quas
+            eligendi quia ex veritatis dolor facilis voluptatem.</p>
+    </div>
+    <div>
+        <h2 class="btn" name="python">python</h2>
+        <p class="content" content="python">Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto, sint laborum
+            perspiciatis aspernatur temporibus similique possimus voluptas, accusamus et ipsa, unde dolorem quas
+            eligendi quia ex veritatis dolor facilis voluptatem.</p>
+    </div>
+</body>
+<script src="jquery-3.7.1.min.js"></script>
+<script>
+
+    $(document).ready(function () {
+        $('.btn').click(function () {
+
+            if($(this).hasClass('active')){
+                return;
+            }
+
+            let activeClassElement = $('.active').attr('name');
+            $('.active').removeClass('active');
+            $('[content="'+activeClassElement+'"]').slideUp(800);
+
+            let currentElementattr = $(this).attr('name');
+            $(this).addClass('active')
+            $('[content="'+ currentElementattr + '"]').slideDown(800)
+        })
+    })
+</script>
+
+</html>
